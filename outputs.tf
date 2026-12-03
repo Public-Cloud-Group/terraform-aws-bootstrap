@@ -24,8 +24,8 @@ output "github_actions_role_arn" {
 }
 
 output "github_oidc_provider_arn" {
-  description = "ARN of the GitHub OIDC provider, if created."
-  value       = try(aws_iam_openid_connect_provider.github[0].arn, null)
+  description = "ARN of the GitHub OIDC provider (created or existing), if any."
+  value       = local.github_oidc_provider_arn
 }
 
 output "gitlab_ci_role_arn" {

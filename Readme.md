@@ -152,6 +152,7 @@ version = "1.0.0"
 | `kms_key_alias`                   | string | `"alias/tfstate"`            | Alias for the KMS key encrypting Terraform state.                           |
 | `enable_kms_key_rotation`         | bool   | false                        | Whether to enable automatic annual rotation of the state KMS key.           |
 | `enable_github_oidc`              | bool   | true                         | Whether to create the GitHub OIDC provider and IAM role.                    |
+| `existing_github_oidc_provider_arn` | string | null                       | ARN of an existing GitHub OIDC provider to reuse instead of creating one.   |
 | `enable_gitlab_oidc`              | bool   | false                        | Whether to create the GitLab CI OIDC provider and IAM role.                 |
 | `gitlab_url`                      | string | `"https://gitlab.com"`       | GitLab instance URL (SaaS or self-hosted, e.g. `https://git.mycompany.com`). |
 | `gitlab_oidc_project`             | string | null                         | GitLab CI OIDC subject filter (e.g., `"project_path:mygroup/myrepo:*"`).    |
@@ -323,6 +324,7 @@ When `enable_github_oidc = true`, the module:
 
 1. Creates an AWS IAM OIDC provider referencing
    `https://token.actions.githubusercontent.com`
+   (skipped if `existing_github_oidc_provider_arn` is set; an account can only have one provider per URL)
 2. Generates a trust policy that allows GitHub Actions to assume an AWS role using OIDC
 3. Restricts access using:
 
