@@ -51,6 +51,12 @@ variable "enable_github_oidc" {
   default     = true
 }
 
+variable "existing_github_oidc_provider_arn" {
+  type        = string
+  description = "ARN of an existing GitHub OIDC provider (token.actions.githubusercontent.com) in the account. If set, the module uses it instead of creating a new one."
+  default     = null
+}
+
 
 variable "enable_gitlab_oidc" {
   type        = bool
